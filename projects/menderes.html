@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Menderes Suits — Hamza Çiftçi</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="lb" id="lb"><button class="lb-x" onclick="clb()">Close</button><img id="li" src="" alt=""></div>
+<nav id="nv"><a href="../" class="nav-logo">Hamza <em>Çiftçi</em></a><div class="nav-links"><a href="../" class="nav-back">← Back to Home</a></div></nav>
+
+<div class="pd-hero"><div class="ph">images/menderes-hero.jpg</div></div>
+
+<div class="pd-header">
+  <div><h1 class="pd-title">Menderes Suits</h1><div class="pd-subtitle">Residential · Facade Design &amp; 3D Visualization</div></div>
+  <div class="pd-metas">
+    <div><div class="pd-meta-l">Location</div><div class="pd-meta-v">İzmir, Menderes</div></div>
+    <div><div class="pd-meta-l">Size</div><div class="pd-meta-v">2,806 m²</div></div>
+    <div><div class="pd-meta-l">Year</div><div class="pd-meta-v">2024</div></div>
+    <div><div class="pd-meta-l">Role</div><div class="pd-meta-v">Facade Design &amp; 3D</div></div>
+  </div>
+</div>
+
+<div class="pd-body">
+  <div class="pd-info-grid">
+    <div><div class="pd-info-title">Challenge</div><p class="pd-info-text">The initial façade design relied heavily on composite cladding, resulting in high material quantities and increased cost. The elevation also lacked depth and architectural identity. The contractor requested a more efficient and distinctive solution.</p></div>
+    <div><div class="pd-info-title">Solution</div><p class="pd-info-text">The façade was redesigned to reduce composite usage and introduce a more layered material approach. Vertical elements and recessed surfaces created rhythm and depth while improving cost efficiency. The result is a more balanced and contemporary architectural expression.</p></div>
+  </div>
+
+  <div class="pd-section-title">Technical — Section Drawing</div>
+  <div class="pd-gal-full" onclick="olb(this)"><div class="ph" style="aspect-ratio:16/9">images/menderes-section.jpg</div></div>
+
+  <div class="pd-section-title">Facade Materials</div>
+  <div class="pd-info-grid">
+    <div><p class="pd-info-text">Marble-textured aluminum composite panels define the primary façade surface. Wood-finished aluminum sun breakers provide warmth and solar control. The combination achieves a contemporary identity while keeping material costs in check.</p></div>
+    <div>
+      <div class="pd-materials">
+        <div class="pd-mat">Marble-Textured Aluminium Composite</div>
+        <div class="pd-mat">Wood-Finished Aluminium Sun Breakers</div>
+        <div class="pd-mat">Anthracite Profiles</div>
+      </div>
+    </div>
+  </div>
+  <div class="pd-gallery triple">
+    <div class="pd-gal-item" onclick="olb(this)"><div class="ph">images/menderes-mat-1.jpg</div></div>
+    <div class="pd-gal-item" onclick="olb(this)"><div class="ph">images/menderes-mat-2.jpg</div></div>
+    <div class="pd-gal-item" onclick="olb(this)"><div class="ph">images/menderes-mat-3.jpg</div></div>
+  </div>
+
+  <div class="pd-section-title">Exterior Visualization</div>
+  <div class="pd-gal-full" onclick="olb(this)"><div class="ph" style="aspect-ratio:16/9">images/menderes-ext-1.jpg</div></div>
+  <div class="pd-gallery">
+    <div class="pd-gal-item" onclick="olb(this)"><div class="ph">images/menderes-ext-2.jpg</div></div>
+    <div class="pd-gal-item" onclick="olb(this)"><div class="ph">images/menderes-ext-3.jpg</div></div>
+  </div>
+</div>
+
+<div class="pd-nav">
+  <a href="marriott.html">← Prev: Marriott Hotel</a>
+  <a href="../#work">All Projects →</a>
+</div>
+<footer><span>© 2026 Hamza Çiftçi</span><span>Karşıyaka, İzmir</span></footer>
+
+<script>
+var ly=0;window.addEventListener('scroll',function(){var y=window.scrollY;document.getElementById('nv').classList.toggle('hide',y>ly&&y>100);ly=y});
+function olb(el){var img=el.querySelector('img');if(!img)return;document.getElementById('li').src=img.src;document.getElementById('lb').classList.add('on');document.body.style.overflow='hidden'}
+function clb(){document.getElementById('lb').classList.remove('on');document.body.style.overflow=''}
+document.getElementById('lb').addEventListener('click',function(e){if(e.target!==document.getElementById('li'))clb()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')clb()});
+</script>
+</body>
+</html>

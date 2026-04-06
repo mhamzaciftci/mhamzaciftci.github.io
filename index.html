@@ -4,221 +4,41 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Hamza Çiftçi — Architecture Portfolio</title>
-<meta name="description" content="Architectural 3D Visualization & Design-to-Build Portfolio by Hamza Çiftçi. 11+ years experience.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
-:root{
-  --bg:#080808;--bg2:#0f0f0f;--bg3:#141414;--bg4:#1c1c1c;
-  --tx:#edebe7;--txd:#9b9690;--txm:#5c5854;
-  --ac:#c2a06e;--acs:rgba(194,160,110,0.08);--acb:rgba(194,160,110,0.2);
-  --bd:rgba(255,255,255,0.06);
-  --fs:'Cormorant Garamond',Georgia,serif;
-  --fb:'Manrope',sans-serif;
-  --fm:'JetBrains Mono',monospace;
-  --ez:cubic-bezier(.25,.46,.45,.94);
-  --eo:cubic-bezier(.16,1,.3,1);
-}
-html{scroll-behavior:smooth}
-body{font-family:var(--fb);background:var(--bg);color:var(--tx);overflow-x:hidden;-webkit-font-smoothing:antialiased}
-::selection{background:var(--ac);color:var(--bg)}
-
-/* LOADER */
-.loader{position:fixed;inset:0;background:var(--bg);z-index:10000;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:2rem;transition:opacity 1s var(--ez),visibility 1s}
-.loader.done{opacity:0;visibility:hidden;pointer-events:none}
-.loader-name{font-family:var(--fs);font-size:clamp(2rem,5vw,3.5rem);font-weight:600;letter-spacing:.15em;overflow:hidden}
-.loader-name span{display:inline-block;opacity:0;transform:translateY(110%);animation:cr .5s var(--eo) forwards}
-@keyframes cr{to{opacity:1;transform:translateY(0)}}
-.loader-line{width:160px;height:1px;background:var(--bd);position:relative;overflow:hidden}
-.loader-line::after{content:'';position:absolute;inset:0;background:var(--ac);transform-origin:left;animation:lg 1.8s var(--ez) .5s forwards;transform:scaleX(0)}
-@keyframes lg{to{transform:scaleX(1)}}
-.loader-sub{font-family:var(--fm);font-size:.65rem;letter-spacing:.3em;text-transform:uppercase;color:var(--txm);opacity:0;animation:fi .6s ease 1s forwards}
-@keyframes fi{to{opacity:1}}
-
-/* CURSOR */
-.cg{position:fixed;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(194,160,110,.04) 0%,transparent 70%);pointer-events:none;z-index:9998;transform:translate(-50%,-50%)}
-
-/* NAV */
-nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:0 3rem;height:70px;display:flex;justify-content:space-between;align-items:center;background:rgba(8,8,8,.8);backdrop-filter:blur(30px) saturate(1.2);border-bottom:1px solid var(--bd);transition:transform .5s var(--ez)}
-nav.hide{transform:translateY(-100%)}
-.nl{font-family:var(--fs);font-size:1.2rem;font-weight:600;letter-spacing:.08em;color:var(--tx);text-decoration:none}
-.nl em{font-style:normal;color:var(--ac)}
-.nk{display:flex;gap:.5rem}
-.nk a{font-family:var(--fm);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--txm);text-decoration:none;padding:.5rem 1rem;border-radius:2px;transition:color .3s,background .3s}
-.nk a:hover{color:var(--ac);background:var(--acs)}
-.ham{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:8px}
-.ham span{width:22px;height:1.5px;background:var(--tx);transition:.3s}
-
-/* HERO */
-.hero{height:100vh;display:flex;align-items:flex-end;padding:0 3rem 5rem;position:relative;overflow:hidden}
-.hero-bg{position:absolute;inset:0;background:linear-gradient(160deg,#181510 0%,#0a0a0a 40%,#0d0c0a 100%);background-size:cover;background-position:center}
-.hero-ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(8,8,8,.95) 0%,rgba(8,8,8,.3) 50%,rgba(8,8,8,.6) 100%)}
-.hero-n{position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.03'/%3E%3C/svg%3E");pointer-events:none}
-.hero-c{position:relative;z-index:2;max-width:850px}
-.hero-ey{font-family:var(--fm);font-size:.65rem;letter-spacing:.35em;text-transform:uppercase;color:var(--ac);margin-bottom:1.5rem;opacity:0;animation:hr 1s var(--eo) 2.4s forwards}
-.hero h1{font-family:var(--fs);font-size:clamp(3.5rem,9vw,8rem);font-weight:600;line-height:.92;letter-spacing:-.02em;margin-bottom:2rem;opacity:0;animation:hr 1s var(--eo) 2.6s forwards}
-.hero h1 em{font-style:italic;color:var(--ac)}
-.hero-d{font-size:1rem;font-weight:300;color:var(--txd);line-height:1.8;max-width:520px;opacity:0;animation:hr 1s var(--eo) 2.8s forwards}
-@keyframes hr{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
-.hero-sc{position:absolute;bottom:2.5rem;right:3rem;display:flex;flex-direction:column;align-items:center;gap:.8rem;opacity:0;animation:hr 1s var(--eo) 3.2s forwards}
-.hero-sc span{font-family:var(--fm);font-size:.55rem;letter-spacing:.25em;text-transform:uppercase;color:var(--txm);writing-mode:vertical-rl}
-.si{width:1px;height:50px;background:var(--bd);position:relative;overflow:hidden}
-.si::after{content:'';position:absolute;top:-100%;left:0;width:100%;height:40%;background:var(--ac);animation:sd 2.5s ease infinite}
-@keyframes sd{0%{top:-40%}100%{top:140%}}
-
-/* SECTIONS */
-.sec{padding:7rem 3rem}
-.sh{display:flex;align-items:center;gap:1rem;margin-bottom:3.5rem}
-.sh .sn{font-family:var(--fm);font-size:.6rem;letter-spacing:.2em;color:var(--ac);padding:.3rem .7rem;border:1px solid var(--acb)}
-.sh h2{font-family:var(--fs);font-size:clamp(2rem,4vw,3rem);font-weight:600}
-.sh .sl{flex:1;height:1px;background:var(--bd)}
-
-/* ABOUT */
-.ab-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:5rem;align-items:start}
-.ab-intro{font-family:var(--fs);font-size:clamp(1.4rem,2.5vw,1.8rem);font-weight:400;line-height:1.6;margin-bottom:2rem}
-.ab-intro em{font-style:italic;color:var(--ac)}
-.ab-p{font-size:.95rem;font-weight:300;line-height:1.85;color:var(--txd);margin-bottom:1.5rem}
-.ab-p strong{color:var(--tx);font-weight:500}
-.st-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--bd);border:1px solid var(--bd);margin-bottom:2.5rem}
-.st{background:var(--bg);padding:1.8rem;transition:background .4s}
-.st:hover{background:var(--bg2)}
-.st-v{font-family:var(--fs);font-size:2.8rem;font-weight:600;color:var(--ac);line-height:1;margin-bottom:.4rem}
-.st-d{font-family:var(--fm);font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:var(--txm)}
-.tt{font-family:var(--fm);font-size:.6rem;letter-spacing:.25em;text-transform:uppercase;color:var(--ac);margin-bottom:1rem}
-.tg{display:flex;flex-wrap:wrap;gap:.5rem}
-.tg span{font-family:var(--fm);font-size:.68rem;letter-spacing:.05em;color:var(--txd);padding:.5rem 1rem;border:1px solid var(--bd);transition:.3s;cursor:default}
-.tg span:hover{color:var(--ac);border-color:var(--acb);background:var(--acs)}
-.sv-row{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--bd);border:1px solid var(--bd);margin-top:4rem}
-.sv{background:var(--bg);padding:2rem 1.5rem;transition:background .4s}
-.sv:hover{background:var(--bg2)}
-.sv-i{font-size:1.5rem;margin-bottom:1rem;opacity:.6}
-.sv-t{font-size:.85rem;font-weight:600;margin-bottom:.5rem}
-.sv-d{font-size:.78rem;font-weight:300;color:var(--txm);line-height:1.6}
-
-/* FEATURED PROJECT */
-.fp{margin-bottom:9rem}
-.fp-h{display:flex;justify-content:space-between;align-items:flex-end;padding-bottom:1.5rem;border-bottom:1px solid var(--bd);margin-bottom:2rem}
-.fp-t{font-family:var(--fs);font-size:clamp(2rem,4vw,3.2rem);font-weight:600}
-.fp-ms{display:flex;gap:2.5rem}
-.fp-ml{font-family:var(--fm);font-size:.55rem;letter-spacing:.2em;text-transform:uppercase;color:var(--txm);margin-bottom:.25rem}
-.fp-mv{font-size:.85rem;color:var(--txd)}
-.fp-img{width:100%;aspect-ratio:16/9;overflow:hidden;background:var(--bg3);margin-bottom:.6rem;cursor:zoom-in;position:relative}
-.fp-img img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ez)}
-.fp-img:hover img{transform:scale(1.04)}
-.fp-gal{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin-bottom:2.5rem}
-.fp-gi{aspect-ratio:4/3;overflow:hidden;background:var(--bg3);cursor:zoom-in}
-.fp-gi img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ez)}
-.fp-gi:hover img{transform:scale(1.06)}
-.fp-info{display:grid;grid-template-columns:1fr 1fr;gap:3rem}
-.fp-il{font-family:var(--fm);font-size:.6rem;letter-spacing:.25em;text-transform:uppercase;color:var(--ac);margin-bottom:.8rem;padding-bottom:.5rem;border-bottom:1px solid var(--acb)}
-.fp-it{font-size:.92rem;font-weight:300;line-height:1.8;color:var(--txd)}
-
-/* ARCHIVE */
-.ar-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem}
-.ar-i{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--bg3);cursor:pointer}
-.ar-i img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ez),filter .5s}
-.ar-i:hover img{transform:scale(1.08);filter:brightness(.35)}
-.ar-o{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:1.2rem;opacity:0;transform:translateY(8px);transition:.4s var(--ez)}
-.ar-i:hover .ar-o{opacity:1;transform:translateY(0)}
-.ar-n{font-family:var(--fs);font-size:1.15rem;font-weight:600;margin-bottom:.2rem}
-.ar-ty{font-family:var(--fm);font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;color:var(--ac)}
-
-/* CONTACT */
-.ct{padding:10rem 3rem;text-align:center;position:relative}
-.ct::before{content:'';position:absolute;top:0;left:50%;width:1px;height:100px;background:linear-gradient(to bottom,transparent,var(--ac))}
-.ct-h{font-family:var(--fs);font-size:clamp(2.8rem,7vw,5.5rem);font-weight:600;line-height:1.05;letter-spacing:-.02em;margin-bottom:1.5rem}
-.ct-h em{font-style:italic;color:var(--ac)}
-.ct-d{font-size:1rem;font-weight:300;color:var(--txd);max-width:460px;margin:0 auto 3rem;line-height:1.8}
-.ct-g{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap}
-.ct-c{display:flex;flex-direction:column;align-items:center;gap:.5rem;padding:1.5rem 2.5rem;border:1px solid var(--bd);text-decoration:none;color:var(--tx);transition:.4s;min-width:200px}
-.ct-c:hover{border-color:var(--acb);background:var(--acs);transform:translateY(-3px)}
-.ct-cl{font-family:var(--fm);font-size:.55rem;letter-spacing:.2em;text-transform:uppercase;color:var(--txm)}
-.ct-cv{font-size:.88rem;font-weight:500;color:var(--txd)}
-
-/* FOOTER */
-footer{padding:2rem 3rem;border-top:1px solid var(--bd);display:flex;justify-content:space-between;align-items:center}
-footer span{font-family:var(--fm);font-size:.6rem;letter-spacing:.1em;color:var(--txm)}
-
-/* LIGHTBOX */
-.lb{position:fixed;inset:0;background:rgba(0,0,0,.96);z-index:10001;display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:.4s var(--ez);cursor:zoom-out}
-.lb.on{opacity:1;visibility:visible}
-.lb img{max-width:92vw;max-height:92vh;object-fit:contain;transform:scale(.95);transition:transform .5s var(--eo)}
-.lb.on img{transform:scale(1)}
-.lb-x{position:absolute;top:2rem;right:2rem;font-family:var(--fm);font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;color:var(--txm);background:none;border:1px solid var(--bd);padding:.5rem 1rem;cursor:pointer;transition:.3s}
-.lb-x:hover{color:var(--ac);border-color:var(--ac)}
-
-/* PLACEHOLDER */
-.ph{width:100%;height:100%;background:linear-gradient(135deg,var(--bg3) 0%,var(--bg4) 50%,var(--bg3) 100%);background-size:200% 200%;animation:sh 3s ease infinite;display:flex;align-items:center;justify-content:center;font-family:var(--fm);font-size:.6rem;color:var(--txm);letter-spacing:.1em;text-align:center;padding:1rem}
-@keyframes sh{0%{background-position:200% 0}100%{background-position:-200% 0}}
-
-/* REVEAL */
-.r{opacity:0;transform:translateY(50px);transition:opacity .8s var(--ez),transform .8s var(--eo)}
-.r.v{opacity:1;transform:translateY(0)}
-.rd1{transition-delay:.1s}.rd2{transition-delay:.2s}
-
-/* RESPONSIVE */
-@media(max-width:900px){
-  nav{padding:0 1.5rem}.nk{display:none}.ham{display:flex}
-  .hero{padding:0 1.5rem 3.5rem}.hero-sc{display:none}
-  .sec{padding:4rem 1.5rem}
-  .ab-grid{grid-template-columns:1fr;gap:3rem}
-  .sv-row{grid-template-columns:1fr 1fr}
-  .fp-h{flex-direction:column;align-items:flex-start;gap:1rem}
-  .fp-ms{flex-wrap:wrap;gap:1.5rem}
-  .fp-gal{grid-template-columns:1fr 1fr}
-  .fp-info{grid-template-columns:1fr;gap:2rem}
-  .ar-grid{grid-template-columns:1fr 1fr}
-  .ct{padding:5rem 1.5rem}
-  .ct-g{flex-direction:column;align-items:center}
-  footer{flex-direction:column;gap:.8rem;text-align:center}
-}
-@media(max-width:500px){
-  .st-grid{grid-template-columns:1fr}
-  .sv-row{grid-template-columns:1fr}
-  .ar-grid{grid-template-columns:1fr}
-  .fp-gal{grid-template-columns:1fr}
-}
-</style>
+<meta name="description" content="Architectural 3D Visualization & Design-to-Build Portfolio. 11+ years experience.">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <div class="loader" id="loader">
   <div class="loader-name" id="ln"></div>
-  <div class="loader-line"></div>
-  <div class="loader-sub">Architecture · Visualization · Design-to-Build</div>
+  <div class="loader-bar"></div>
 </div>
 
-<div class="cg" id="cg"></div>
-
 <div class="lb" id="lb">
-  <button class="lb-x" onclick="clb()">Close [Esc]</button>
+  <button class="lb-x" onclick="clb()">Close</button>
   <img id="li" src="" alt="">
 </div>
 
 <nav id="nv">
-  <a href="#" class="nl">Hamza <em>Çiftçi</em></a>
-  <div class="nk">
+  <a href="#" class="nav-logo">Hamza <em>Çiftçi</em></a>
+  <div class="nav-links">
     <a href="#profile">Profile</a>
     <a href="#work">Projects</a>
     <a href="#archive">Archive</a>
     <a href="#contact">Contact</a>
   </div>
-  <div class="ham" onclick="this.previousElementSibling.classList.toggle('show')">
-    <span></span><span></span><span></span>
-  </div>
+  <div class="ham" onclick="this.previousElementSibling.classList.toggle('show')"><span></span><span></span><span></span></div>
 </nav>
 
 <section class="hero">
   <div class="hero-bg"></div>
   <div class="hero-ov"></div>
-  <div class="hero-n"></div>
   <div class="hero-c">
-    <div class="hero-ey">Civil Engineer · 3D Visualization · Design-to-Build</div>
+    <div class="hero-tag">Civil Engineer · 3D Visualization · Design-to-Build</div>
     <h1>Designs that<br>get <em>built.</em></h1>
-    <p class="hero-d">Photorealistic architectural visualization and design-to-build expertise across residential &amp; commercial projects. 11+ years bridging creative vision with construction reality.</p>
+    <p class="hero-desc">Photorealistic architectural visualization and design-to-build expertise. 11+ years bridging creative vision with construction reality in İzmir.</p>
   </div>
-  <div class="hero-sc"><span>Scroll</span><div class="si"></div></div>
+  <div class="hero-scroll"><span>Scroll</span><div class="scroll-line"></div></div>
 </section>
 
 <!-- PROFILE -->
@@ -226,118 +46,68 @@ footer span{font-family:var(--fm);font-size:.6rem;letter-spacing:.1em;color:var(
   <div class="sh r"><span class="sn">01</span><h2>Profile</h2><div class="sl"></div></div>
   <div class="ab-grid">
     <div class="r">
-      <p class="ab-intro">I design spaces that are not only <em>beautiful</em> — but technically <em>buildable.</em> Every render I produce has been stress-tested against construction constraints.</p>
-      <p class="ab-p"><strong>Design-to-build oriented Civil Engineer</strong> with 11+ years of experience in architectural design, detailing, and 3D visualization. I've managed <strong>7 residential construction projects totaling 8,000 m²</strong>, coordinated subcontractors and permits, and produced photorealistic renderings that clients use to make decisions before construction begins.</p>
-      <p class="ab-p">My portfolio spans a <strong>126 m² dental clinic</strong> within a 6-meter-wide space, a <strong>Marriott Hotel exhibition booth</strong> at TTI Fair, a <strong>U-plan villa</strong> with site analysis-driven architecture, and multiple <strong>residential façade redesigns</strong>. I don't just visualize — I build.</p>
-      <p class="ab-p">Currently integrating <strong>AI-powered design tools</strong> — Gemini, Runway, and Veo 3 — to accelerate concept development and push visualization quality further.</p>
+      <p class="ab-intro">I design spaces that are not only <em>beautiful</em> — but technically <em>buildable.</em></p>
+      <p class="ab-p"><strong>Design-to-build oriented Civil Engineer</strong> with 11+ years of experience in architectural design, detailing, and 3D visualization. I've managed <strong>7 residential construction projects totaling 8,000 m²</strong>, coordinated subcontractors and permits, and produced photorealistic renderings that drive real decisions.</p>
+      <p class="ab-p">My work spans from a <strong>dental clinic</strong> in a 6-meter-wide space to a <strong>Marriott Hotel booth</strong> at TTI Fair, a <strong>U-plan villa</strong>, and multiple <strong>residential façade redesigns</strong>. Currently integrating <strong>AI-powered design tools</strong> into my workflow.</p>
     </div>
     <div class="r rd2">
-      <div class="st-grid">
-        <div class="st"><div class="st-v">11+</div><div class="st-d">Years Experience</div></div>
-        <div class="st"><div class="st-v">8K</div><div class="st-d">m² Managed</div></div>
-        <div class="st"><div class="st-v">7</div><div class="st-d">Residential Projects</div></div>
-        <div class="st"><div class="st-v">20+</div><div class="st-d">Visualizations</div></div>
+      <div class="stat-grid">
+        <div class="stat"><div class="stat-v">11+</div><div class="stat-d">Years Experience</div></div>
+        <div class="stat"><div class="stat-v">8K</div><div class="stat-d">m² Managed</div></div>
+        <div class="stat"><div class="stat-v">7</div><div class="stat-d">Residential Projects</div></div>
+        <div class="stat"><div class="stat-v">20+</div><div class="stat-d">Visualizations</div></div>
       </div>
-      <div class="tt">Software &amp; Tools</div>
-      <div class="tg">
+      <div class="tools-label">Software &amp; Tools</div>
+      <div class="tools">
         <span>3ds Max</span><span>V-Ray</span><span>Lumion</span><span>Photoshop</span><span>AutoCAD</span><span>Rayon Design</span><span>Idecad</span><span>Gemini</span><span>Runway</span><span>Veo 3</span>
       </div>
     </div>
   </div>
-  <div class="sv-row r">
-    <div class="sv"><div class="sv-i">◈</div><div class="sv-t">3D Visualization</div><div class="sv-d">Photorealistic interior &amp; exterior rendering with 3ds Max, V-Ray, and Lumion.</div></div>
-    <div class="sv"><div class="sv-i">⬡</div><div class="sv-t">Design-to-Build</div><div class="sv-d">End-to-end project delivery from client agreement through construction.</div></div>
-    <div class="sv"><div class="sv-i">△</div><div class="sv-t">Architectural Design</div><div class="sv-d">Exterior &amp; interior concepts for residential and commercial projects.</div></div>
-    <div class="sv"><div class="sv-i">○</div><div class="sv-t">Site Management</div><div class="sv-d">Construction coordination, permits, subcontractors, and quality control.</div></div>
+  <div class="svc-row r">
+    <div class="svc"><div class="svc-icon">◈</div><div class="svc-t">3D Visualization</div><div class="svc-d">Photorealistic rendering with 3ds Max, V-Ray, Lumion.</div></div>
+    <div class="svc"><div class="svc-icon">⬡</div><div class="svc-t">Design-to-Build</div><div class="svc-d">Full project delivery from concept to construction.</div></div>
+    <div class="svc"><div class="svc-icon">△</div><div class="svc-t">Architectural Design</div><div class="svc-d">Exterior &amp; interior concepts, residential &amp; commercial.</div></div>
+    <div class="svc"><div class="svc-icon">○</div><div class="svc-t">Site Management</div><div class="svc-d">Coordination, permits, subcontractors, quality control.</div></div>
   </div>
 </section>
 
-<!-- SELECTED WORK -->
+<!-- PROJECTS -->
 <section class="sec" id="work">
   <div class="sh r"><span class="sn">02</span><h2>Selected Work</h2><div class="sl"></div></div>
-
-  <div class="fp r">
-    <div class="fp-h"><h3 class="fp-t">Dentme Dental Clinic</h3>
-      <div class="fp-ms">
-        <div><div class="fp-ml">Location</div><div class="fp-mv">İzmir, Gaziemir</div></div>
-        <div><div class="fp-ml">Size</div><div class="fp-mv">126 m²</div></div>
-        <div><div class="fp-ml">Year</div><div class="fp-mv">2025</div></div>
-        <div><div class="fp-ml">Role</div><div class="fp-mv">Design &amp; Build</div></div>
+  <div class="proj-grid r">
+    <a href="projects/dentme.html" class="proj-card">
+      <!-- <img src="images/dentme-hero.jpg" alt="Dentme Dental Clinic"> -->
+      <div class="ph" style="position:absolute;inset:0">images/dentme-hero.jpg</div>
+      <div class="proj-card-ov">
+        <div class="proj-card-name">Dentme Dental Clinic</div>
+        <div class="proj-card-meta">Design &amp; Build · 126 m² · 2025</div>
       </div>
-    </div>
-    <div class="fp-img" onclick="olb(this)"><div class="ph">images/dentme-hero.jpg</div></div>
-    <div class="fp-gal">
-      <div class="fp-gi" onclick="olb(this)"><div class="ph">images/dentme-interior.jpg</div></div>
-      <div class="fp-gi" onclick="olb(this)"><div class="ph">images/dentme-corridor.jpg</div></div>
-      <div class="fp-gi" onclick="olb(this)"><div class="ph">images/dentme-exterior.jpg</div></div>
-    </div>
-    <div class="fp-info">
-      <div><div class="fp-il">Challenge</div><p class="fp-it">Designing a three-room polyclinic within a single-fronted retail space only 6 meters wide. The narrow façade limited natural light, creating risk of dark, compressed areas deeper in the plan.</p></div>
-      <div><div class="fp-il">Solution</div><p class="fp-it">Glass partitions bring daylight deeper into the interior. The 3.60 m ceiling height enhances volume. Custom chrome luminaires were designed with laser-cut drawings and fabricated for this project. Materials selected for aesthetic clarity and clinical durability.</p></div>
-    </div>
-  </div>
-
-  <div class="fp r">
-    <div class="fp-h"><h3 class="fp-t">U-Plan Villa Project</h3>
-      <div class="fp-ms">
-        <div><div class="fp-ml">Location</div><div class="fp-mv">İzmir, Menderes</div></div>
-        <div><div class="fp-ml">Size</div><div class="fp-mv">192 m²</div></div>
-        <div><div class="fp-ml">Year</div><div class="fp-mv">2026 — Ongoing</div></div>
-        <div><div class="fp-ml">Role</div><div class="fp-mv">Arch. Design &amp; 3D</div></div>
+      <div class="proj-card-arrow">View →</div>
+    </a>
+    <a href="projects/villa.html" class="proj-card">
+      <div class="ph" style="position:absolute;inset:0">images/villa-hero.jpg</div>
+      <div class="proj-card-ov">
+        <div class="proj-card-name">U-Plan Villa</div>
+        <div class="proj-card-meta">Architectural Design · 192 m² · 2026</div>
       </div>
-    </div>
-    <div class="fp-img" onclick="olb(this)"><div class="ph">images/villa-hero.jpg</div></div>
-    <div class="fp-gal">
-      <div class="fp-gi" onclick="olb(this)"><div class="ph">images/villa-exterior-2.jpg</div></div>
-      <div class="fp-gi" onclick="olb(this)"><div class="ph">images/villa-plan.jpg</div></div>
-      <div class="fp-gi" onclick="olb(this)"><div class="ph">images/villa-zone.jpg</div></div>
-    </div>
-    <div class="fp-info">
-      <div><div class="fp-il">Challenge</div><p class="fp-it">Sloped topography and closed rear façade limited natural light. The secluded context demanded maximum privacy without compromising openness and spatial continuity.</p></div>
-      <div><div class="fp-il">Solution</div><p class="fp-it">U-shaped layout creates a protected inner courtyard. Social areas maximize daylight along the open façade. Modern geometry with natural stone surfaces achieves a timeless identity. The pool anchors the layout, linking living areas.</p></div>
-    </div>
-  </div>
-
-  <div class="fp r">
-    <div class="fp-h"><h3 class="fp-t">TTI Fair — Marriott Hotel</h3>
-      <div class="fp-ms">
-        <div><div class="fp-ml">Location</div><div class="fp-mv">İzmir, Gaziemir</div></div>
-        <div><div class="fp-ml">Size</div><div class="fp-mv">130 m²</div></div>
-        <div><div class="fp-ml">Year</div><div class="fp-mv">2024</div></div>
-        <div><div class="fp-ml">Role</div><div class="fp-mv">Design-to-Build</div></div>
+      <div class="proj-card-arrow">View →</div>
+    </a>
+    <a href="projects/marriott.html" class="proj-card">
+      <div class="ph" style="position:absolute;inset:0">images/marriott-hero.jpg</div>
+      <div class="proj-card-ov">
+        <div class="proj-card-name">TTI Fair — Marriott Hotel</div>
+        <div class="proj-card-meta">Design-to-Build · 130 m² · 2024</div>
       </div>
-    </div>
-    <div class="fp-img" onclick="olb(this)"><div class="ph">images/marriott-hero.jpg</div></div>
-    <div class="fp-gal">
-      <div class="fp-gi" onclick="olb(this)"><div class="ph">images/marriott-3d.jpg</div></div>
-      <div class="fp-gi" onclick="olb(this)"><div class="ph">images/marriott-process.jpg</div></div>
-      <div class="fp-gi" onclick="olb(this)"><div class="ph">images/marriott-completed.jpg</div></div>
-    </div>
-    <div class="fp-info">
-      <div><div class="fp-il">Challenge</div><p class="fp-it">Reflecting Marriott's brand identity within a compact exhibition space while maintaining openness and premium atmosphere in a dense fair environment.</p></div>
-      <div><div class="fp-il">Solution</div><p class="fp-it">Three massing concepts explored different spatial hierarchies. Selected design uses glass elements and warm wood palette with illuminated branding. Modular system ensured precise assembly within fair deadlines.</p></div>
-    </div>
-  </div>
-
-  <div class="fp r">
-    <div class="fp-h"><h3 class="fp-t">Menderes Suits</h3>
-      <div class="fp-ms">
-        <div><div class="fp-ml">Location</div><div class="fp-mv">İzmir, Menderes</div></div>
-        <div><div class="fp-ml">Size</div><div class="fp-mv">2,806 m²</div></div>
-        <div><div class="fp-ml">Year</div><div class="fp-mv">2024</div></div>
-        <div><div class="fp-ml">Role</div><div class="fp-mv">Facade Design &amp; 3D</div></div>
+      <div class="proj-card-arrow">View →</div>
+    </a>
+    <a href="projects/menderes.html" class="proj-card">
+      <div class="ph" style="position:absolute;inset:0">images/menderes-hero.jpg</div>
+      <div class="proj-card-ov">
+        <div class="proj-card-name">Menderes Suits</div>
+        <div class="proj-card-meta">Facade Design · 2,806 m² · 2024</div>
       </div>
-    </div>
-    <div class="fp-img" onclick="olb(this)"><div class="ph">images/menderes-hero.jpg</div></div>
-    <div class="fp-gal">
-      <div class="fp-gi" onclick="olb(this)"><div class="ph">images/menderes-section.jpg</div></div>
-      <div class="fp-gi" onclick="olb(this)"><div class="ph">images/menderes-detail.jpg</div></div>
-      <div class="fp-gi" onclick="olb(this)"><div class="ph">images/menderes-angle.jpg</div></div>
-    </div>
-    <div class="fp-info">
-      <div><div class="fp-il">Challenge</div><p class="fp-it">Initial façade relied on composite cladding — high material cost, no architectural depth or identity.</p></div>
-      <div><div class="fp-il">Solution</div><p class="fp-it">Redesigned with layered material approach. Marble-textured aluminum panels as primary surface, wood-finished sun breakers for warmth and solar control. Vertical elements and recessed surfaces create rhythm and depth.</p></div>
-    </div>
+      <div class="proj-card-arrow">View →</div>
+    </a>
   </div>
 </section>
 
@@ -345,26 +115,23 @@ footer span{font-family:var(--fm);font-size:.6rem;letter-spacing:.1em;color:var(
 <section class="sec" id="archive">
   <div class="sh r"><span class="sn">03</span><h2>Archive</h2><div class="sl"></div></div>
   <div class="ar-grid r">
-    <div class="ar-i" onclick="olb(this)"><div class="ph">images/nil-apt-2021.jpg</div><div class="ar-o"><div class="ar-n">Nil Apt</div><div class="ar-ty">Exterior Design · 2021</div></div></div>
-    <div class="ar-i" onclick="olb(this)"><div class="ph">images/gurel-suits.jpg</div><div class="ar-o"><div class="ar-n">Gürel Suits</div><div class="ar-ty">Exterior Design · 2025</div></div></div>
-    <div class="ar-i" onclick="olb(this)"><div class="ph">images/villa-concept.jpg</div><div class="ar-o"><div class="ar-n">Villa Concept</div><div class="ar-ty">Architectural Design · 2022</div></div></div>
-    <div class="ar-i" onclick="olb(this)"><div class="ph">images/nil-apt-2020.jpg</div><div class="ar-o"><div class="ar-n">Nil Apt</div><div class="ar-ty">Exterior Design · 2020</div></div></div>
-    <div class="ar-i" onclick="olb(this)"><div class="ph">images/folkart-country.jpg</div><div class="ar-o"><div class="ar-n">Folkart Country</div><div class="ar-ty">Livingroom Renovation · 2023</div></div></div>
-    <div class="ar-i" onclick="olb(this)"><div class="ph">images/buzmavi-booth.jpg</div><div class="ar-o"><div class="ar-n">Buzmavi</div><div class="ar-ty">Booth Design · 2025</div></div></div>
-    <div class="ar-i" onclick="olb(this)"><div class="ph">images/renovation-sirinyer.jpg</div><div class="ar-o"><div class="ar-n">Renovation</div><div class="ar-ty">Design &amp; Build · 2024</div></div></div>
-    <div class="ar-i" onclick="olb(this)"><div class="ph">images/guler-oto-plaza.jpg</div><div class="ar-o"><div class="ar-n">Güler Oto Plaza</div><div class="ar-ty">Exterior Design · 2020</div></div></div>
-    <div class="ar-i" onclick="olb(this)"><div class="ph">images/dansk-bakery.jpg</div><div class="ar-o"><div class="ar-n">Dansk Bakery</div><div class="ar-ty">Cafe Design · 2020</div></div></div>
-    <div class="ar-i" onclick="olb(this)"><div class="ph">images/renovation-torbali.jpg</div><div class="ar-o"><div class="ar-n">Renovation</div><div class="ar-ty">Design &amp; Build · 2024</div></div></div>
-    <div class="ar-i" onclick="olb(this)"><div class="ph">images/furniture-design.jpg</div><div class="ar-o"><div class="ar-n">Furniture Design</div><div class="ar-ty">Custom Furniture · 2019</div></div></div>
-    <div class="ar-i" onclick="olb(this)"><div class="ph">images/nil-apt-site.jpg</div><div class="ar-o"><div class="ar-n">Nil Apt</div><div class="ar-ty">Site Management · 2025</div></div></div>
+    <div class="ar-i"><div class="ph">nil-apt-2021.jpg</div><div class="ar-o"><div class="ar-n">Nil Apt</div><div class="ar-ty">Exterior · 2021</div></div></div>
+    <div class="ar-i"><div class="ph">gurel-suits.jpg</div><div class="ar-o"><div class="ar-n">Gürel Suits</div><div class="ar-ty">Exterior · 2025</div></div></div>
+    <div class="ar-i"><div class="ph">villa-concept.jpg</div><div class="ar-o"><div class="ar-n">Villa Concept</div><div class="ar-ty">Arch. Design · 2022</div></div></div>
+    <div class="ar-i"><div class="ph">folkart-country.jpg</div><div class="ar-o"><div class="ar-n">Folkart Country</div><div class="ar-ty">Renovation · 2023</div></div></div>
+    <div class="ar-i"><div class="ph">buzmavi-booth.jpg</div><div class="ar-o"><div class="ar-n">Buzmavi</div><div class="ar-ty">Booth Design · 2025</div></div></div>
+    <div class="ar-i"><div class="ph">dansk-bakery.jpg</div><div class="ar-o"><div class="ar-n">Dansk Bakery</div><div class="ar-ty">Cafe Design · 2020</div></div></div>
+    <div class="ar-i"><div class="ph">guler-oto-plaza.jpg</div><div class="ar-o"><div class="ar-n">Güler Oto Plaza</div><div class="ar-ty">Exterior · 2020</div></div></div>
+    <div class="ar-i"><div class="ph">renovation-sirinyer.jpg</div><div class="ar-o"><div class="ar-n">Renovation</div><div class="ar-ty">Design &amp; Build · 2024</div></div></div>
+    <div class="ar-i"><div class="ph">furniture-design.jpg</div><div class="ar-o"><div class="ar-n">Furniture</div><div class="ar-ty">Custom Design · 2019</div></div></div>
   </div>
 </section>
 
 <!-- CONTACT -->
-<section class="ct" id="contact">
+<section class="contact" id="contact">
   <div class="r">
     <h2 class="ct-h">Let's create<br>something <em>together.</em></h2>
-    <p class="ct-d">Open to architectural visualization projects, design-to-build collaborations, and full-time opportunities. Based in İzmir, Turkey.</p>
+    <p class="ct-d">Open to visualization projects, design-to-build collaborations, and full-time opportunities. Based in İzmir.</p>
     <div class="ct-g">
       <a href="mailto:m.hamzaciftci@gmail.com" class="ct-c"><span class="ct-cl">Email</span><span class="ct-cv">m.hamzaciftci@gmail.com</span></a>
       <a href="tel:+905455904104" class="ct-c"><span class="ct-cl">Phone</span><span class="ct-cv">0 545 590 4104</span></a>
@@ -373,32 +140,19 @@ footer span{font-family:var(--fm);font-size:.6rem;letter-spacing:.1em;color:var(
   </div>
 </section>
 
-<footer>
-  <span>© 2026 Hamza Çiftçi — All Rights Reserved</span>
-  <span>Karşıyaka, İzmir</span>
-</footer>
+<footer><span>© 2026 Hamza Çiftçi</span><span>Karşıyaka, İzmir</span></footer>
 
 <script>
 var ch='HAMZA ÇİFTÇİ',ne=document.getElementById('ln');
-ch.split('').forEach(function(c,i){var s=document.createElement('span');s.textContent=c===' '?'\u00A0':c;s.style.animationDelay=i*0.04+'s';ne.appendChild(s)});
-setTimeout(function(){document.getElementById('loader').classList.add('done')},2400);
-
-var g=document.getElementById('cg'),mx=0,my=0,cx=0,cy=0;
-document.addEventListener('mousemove',function(e){mx=e.clientX;my=e.clientY});
-(function l(){cx+=(mx-cx)*.06;cy+=(my-cy)*.06;g.style.left=cx+'px';g.style.top=cy+'px';requestAnimationFrame(l)})();
-if('ontouchstart' in window)g.style.display='none';
-
-var ly=0;
-window.addEventListener('scroll',function(){var y=window.scrollY;document.getElementById('nv').classList.toggle('hide',y>ly&&y>120);ly=y});
-
-var ob=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting)x.target.classList.add('v')})},{threshold:.1,rootMargin:'0px 0px -40px 0px'});
+ch.split('').forEach(function(c,i){var s=document.createElement('span');s.textContent=c===' '?'\u00A0':c;s.style.animationDelay=i*.04+'s';ne.appendChild(s)});
+setTimeout(function(){document.getElementById('loader').classList.add('done')},2000);
+var ly=0;window.addEventListener('scroll',function(){var y=window.scrollY;document.getElementById('nv').classList.toggle('hide',y>ly&&y>100);ly=y});
+var ob=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting)x.target.classList.add('v')})},{threshold:.1,rootMargin:'0px 0px -30px 0px'});
 document.querySelectorAll('.r').forEach(function(el){ob.observe(el)});
-
 function olb(el){var img=el.querySelector('img');if(!img)return;document.getElementById('li').src=img.src;document.getElementById('lb').classList.add('on');document.body.style.overflow='hidden'}
 function clb(){document.getElementById('lb').classList.remove('on');document.body.style.overflow=''}
 document.getElementById('lb').addEventListener('click',function(e){if(e.target!==document.getElementById('li'))clb()});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')clb()});
-
 document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();var t=document.querySelector(a.getAttribute('href'));if(t)t.scrollIntoView({behavior:'smooth',block:'start'})})});
 </script>
 </body>

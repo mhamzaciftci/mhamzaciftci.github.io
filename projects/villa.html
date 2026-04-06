@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>U-Plan Villa — Hamza Çiftçi</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="lb" id="lb"><button class="lb-x" onclick="clb()">Close</button><img id="li" src="" alt=""></div>
+<nav id="nv"><a href="../" class="nav-logo">Hamza <em>Çiftçi</em></a><div class="nav-links"><a href="../" class="nav-back">← Back to Home</a></div></nav>
+
+<div class="pd-hero"><div class="ph">images/villa-hero.jpg</div></div>
+
+<div class="pd-header">
+  <div><h1 class="pd-title">U-Plan Villa Project</h1><div class="pd-subtitle">Residential · Architectural Design &amp; 3D Visualization</div></div>
+  <div class="pd-metas">
+    <div><div class="pd-meta-l">Location</div><div class="pd-meta-v">İzmir, Menderes</div></div>
+    <div><div class="pd-meta-l">Size</div><div class="pd-meta-v">192 m²</div></div>
+    <div><div class="pd-meta-l">Year</div><div class="pd-meta-v">2026 — Ongoing</div></div>
+    <div><div class="pd-meta-l">Role</div><div class="pd-meta-v">Architectural Design &amp; 3D</div></div>
+  </div>
+</div>
+
+<div class="pd-body">
+  <div class="pd-info-grid">
+    <div><div class="pd-info-title">Challenge</div><p class="pd-info-text">The sloped topography and closed rear façade limited natural light and constrained the spatial strategy. At the same time, the secluded context demanded maximum privacy without compromising openness. The client sought a design that would feel dynamic while maintaining strong spatial continuity.</p></div>
+    <div><div class="pd-info-title">Solution</div><p class="pd-info-text">A U-shaped layout was introduced to create a protected inner courtyard as the core of the house. This configuration maximized daylight and established a direct relationship between the living spaces and the pool while preserving privacy. Modern architectural geometry was combined with natural stone surfaces to achieve a strong yet timeless architectural identity.</p></div>
+  </div>
+
+  <div class="pd-section-title">Site Analysis &amp; Zoning</div>
+  <div class="pd-gallery">
+    <div class="pd-gal-item" onclick="olb(this)"><div class="ph">images/villa-site-analysis.jpg</div></div>
+    <div class="pd-gal-item" onclick="olb(this)"><div class="ph">images/villa-zoning.jpg</div></div>
+  </div>
+
+  <div class="pd-section-title">Floor Plan</div>
+  <div class="pd-gal-full" onclick="olb(this)"><div class="ph" style="aspect-ratio:16/9">images/villa-floor-plan.jpg</div></div>
+
+  <div class="pd-section-title">Exterior Visualization</div>
+  <div class="pd-gal-full" onclick="olb(this)"><div class="ph" style="aspect-ratio:16/9">images/villa-ext-1.jpg</div></div>
+  <div class="pd-gallery">
+    <div class="pd-gal-item" onclick="olb(this)"><div class="ph">images/villa-ext-2.jpg</div></div>
+    <div class="pd-gal-item" onclick="olb(this)"><div class="ph">images/villa-ext-3.jpg</div></div>
+  </div>
+
+  <div class="pd-section-title">Facade Strategy</div>
+  <div class="pd-info-grid">
+    <div><p class="pd-info-text">Modern geometry with natural stone texture. Strong indoor-outdoor connection through large glazing. The pool acts as the spatial core, visually and physically linking the main living areas while structuring circulation throughout the house.</p></div>
+    <div>
+      <div class="pd-materials">
+        <div class="pd-mat">Natural Stone</div>
+        <div class="pd-mat">Exposed Concrete</div>
+        <div class="pd-mat">Large-Format Glazing</div>
+        <div class="pd-mat">Anthracite Aluminium</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="pd-nav">
+  <a href="dentme.html">← Prev: Dentme Clinic</a>
+  <a href="marriott.html">Next: Marriott Hotel →</a>
+</div>
+<footer><span>© 2026 Hamza Çiftçi</span><span>Karşıyaka, İzmir</span></footer>
+
+<script>
+var ly=0;window.addEventListener('scroll',function(){var y=window.scrollY;document.getElementById('nv').classList.toggle('hide',y>ly&&y>100);ly=y});
+function olb(el){var img=el.querySelector('img');if(!img)return;document.getElementById('li').src=img.src;document.getElementById('lb').classList.add('on');document.body.style.overflow='hidden'}
+function clb(){document.getElementById('lb').classList.remove('on');document.body.style.overflow=''}
+document.getElementById('lb').addEventListener('click',function(e){if(e.target!==document.getElementById('li'))clb()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')clb()});
+</script>
+</body>
+</html>
